@@ -35,6 +35,11 @@ namespace AutoDataSync.Services
                 _sqlite.Products,
                 nameof(Product)
                 );
+            await syncEntityAsync<Brand>(
+                _sql.Brands,
+                _sqlite.Brands,
+                nameof(Brand)
+                );
         }
 
         private async Task syncEntityAsync<TEntity>(DbSet<TEntity> source, DbSet<TEntity> target, string entityName) where TEntity : BaseEntity

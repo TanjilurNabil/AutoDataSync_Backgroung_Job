@@ -17,10 +17,31 @@ namespace AutoDataSync.Migrations.SqliteDb
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.22");
 
+            modelBuilder.Entity("AutoDataSync.Models.Brand", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Brands");
+                });
+
             modelBuilder.Entity("AutoDataSync.Models.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BrandId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
@@ -34,6 +55,8 @@ namespace AutoDataSync.Migrations.SqliteDb
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BrandId");
 
                     b.ToTable("Products");
                 });
@@ -54,6 +77,15 @@ namespace AutoDataSync.Migrations.SqliteDb
                     b.HasKey("Id");
 
                     b.ToTable("SyncStates");
+                });
+
+            modelBuilder.Entity("AutoDataSync.Models.Product", b =>
+                {
+                    b.HasOne("AutoDataSync.Models.Brand", "Brand")
+                        .WithMany()
+                        .HasForeignKey("BrandId");
+
+                    b.Navigation("Brand");
                 });
 #pragma warning restore 612, 618
         }

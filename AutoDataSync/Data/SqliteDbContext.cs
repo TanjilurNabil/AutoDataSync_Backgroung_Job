@@ -15,6 +15,7 @@ namespace AutoDataSync.Data
         }
 
         public DbSet<Product> Products => Set<Product>();
+        public DbSet<Brand> Brands => Set<Brand>();
         public DbSet<SyncState> SyncStates => Set<SyncState>();
     }
 }
